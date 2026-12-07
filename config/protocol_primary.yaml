@@ -1,0 +1,9 @@
+# Confirmatory protocol (docs/FINAL_DESIGN.md, docs/EVALUATION_PROTOCOL.md). Frozen BEFORE the confirmatory run.
+# Three policies only: FIFO, PRIORITY (Priority Scheduling), HAPQ. Nothing is tuned.
+# Seeds 20260101 and 20270101 were used while the design was developed and are NOT used here.
+base_seed: 20280101
+replications: 200                  # 200 x 3 scenarios x 3 policies = 1,800 runs
+abandonment_scope: all_algorithms  # abandonment is patient behaviour: the same rule for every policy
+algorithms: [FIFO, PRIORITY, HAPQ]
+# appointment_patience: null       # primary design: appointment patients never abandon (sensitivity: 30, 60)
+# Practical-equivalence margins are the defaults in src/hapq_sim/config.py (DEFAULT_MARGINS); adviser sign-off needed.

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+# generated outputs (reference runs under results/reference_* are kept)
+results/*
+!results/.gitkeep
+!results/reference_*/
+.DS_Store

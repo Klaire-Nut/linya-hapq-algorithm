@@ -1,0 +1,4 @@
+# Sensitivity analysis: abandonment is a property of patients, so walk-ins
+# abandon under FIFO and Priority Scheduling too. Isolates what HAPQ's own
+# rules (grace-period reclassification) add. See docs/SPEC_DISCREPANCIES.md #1.
+abandonment_scope: all_algorithms

@@ -1,0 +1,3 @@
+# Sensitivity analysis: all arrivals Poisson (the thesis' original M/M/3
+# assumption) instead of scheduled appointments. See docs/SPEC_DISCREPANCIES.md #7.
+arrival_mode: poisson

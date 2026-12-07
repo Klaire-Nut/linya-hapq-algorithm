@@ -1,0 +1,28 @@
+# Frozen thesis design (HAPQ Redesign Frozen Spec v3). Every key is optional;
+# omitted keys fall back to the defaults in src/hapq_sim/config.py.
+servers: 3
+mean_service_time: 13.5        # minutes  -> mu = 4.444 patients/hour per server
+duration: 480.0                # minutes (8-hour shift); arrivals stop here
+warmup: 60.0                   # minutes; patients arriving earlier are discarded
+replications: 30
+base_seed: 20260101
+
+scenarios:
+  - {name: S1_light,    arrival_rate: 8.0}     # rho = 0.60
+  - {name: S2_moderate, arrival_rate: 10.0}    # rho = 0.75
+  - {name: S3_heavy,    arrival_rate: 12.0}    # rho = 0.90
+algorithms: [FIFO, PRIORITY, HAPQ]
+
+appointment_share: 0.70        # walk-ins are the remaining 30%
+arrival_mode: scheduled        # scheduled slots + Poisson walk-ins
+deviation_sd: 10.0             # ASSUMED appointment-lateness spread (see docs/SPEC_DISCREPANCIES.md #8)
+deviation_max: 30.0
+
+grace_period: 15.0
+walkin_patience: 60.0
+abandonment_scope: hapq_only        # frozen spec; see sensitivity_all_abandon.yaml
+
+priority_appointment_order: scheduled_time
+alpha: 0.05
+utilization_direction: lower   # thesis rule; see docs/SPEC_DISCREPANCIES.md #6
+include_abandoned_waits: true
